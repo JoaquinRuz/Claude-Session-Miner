@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Example macOS LaunchAgent for Claude Session Miner.
+
+  Install:
+    1. Edit the two paths below (ProgramArguments → run-miner.sh, and the log paths).
+    2. Copy to ~/Library/LaunchAgents/com.example.claude-session-miner.plist
+    3. launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.claude-session-miner.plist
+
+  Runs daily at 04:15 local time. On a laptop that is asleep at 04:15, launchd fires the
+  job at the next wake instead (so it runs once when you next open the machine that day).
+  It does NOT wake the machine on its own; add a `pmset repeat wake` schedule if you need
+  an exact-time run. Keep the wrapper + PROMPT.md on local disk (see run-miner.sh notes).
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.example.claude-session-miner</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/bash</string>
+    <string>/ABSOLUTE/PATH/TO/Claude-Session-Miner/bin/run-miner.sh</string>
+  </array>
+  <key>StartCalendarInterval</key><array><dict>
+    <key>Hour</key><integer>4</integer>
+    <key>Minute</key><integer>15</integer>
+  </dict></array>
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>/ABSOLUTE/PATH/TO/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>/ABSOLUTE/PATH/TO/logs/launchd.err.log</string>
+</dict></plist>

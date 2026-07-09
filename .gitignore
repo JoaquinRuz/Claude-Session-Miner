@@ -1,0 +1,16 @@
+# Local config (may contain machine-specific paths)
+config.env
+
+# Miner output / working artifacts
+claude-session-insights/
+*.ndjson
+!examples/*.ndjson
+.processed_*.txt
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
