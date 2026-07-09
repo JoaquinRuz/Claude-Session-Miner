@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-digest.py — deterministic transcript reader for Claude Session Miner (0 API tokens).
+digest.py - deterministic transcript reader for Claude Session Miner (0 API tokens).
 
 Reads Claude Code session transcripts (`~/.claude/projects/*/*.jsonl`) and emits a
 compact, human/LLM-readable digest of the user/assistant turns only (tool_use and
 tool_result blocks are ignored). The miner agent reads this digest instead of the
-raw JSONL, so it spends tokens on extraction — not on parsing megabytes of tool noise.
+raw JSONL, so it spends tokens on extraction - not on parsing megabytes of tool noise.
 
 Usage:
     python3 digest.py --from filelist.txt        # one transcript path per line
@@ -77,7 +77,7 @@ def digest(path):
                 if len(text) > ASSISTANT_CAP:
                     text = text[:ASSISTANT_CAP] + " …"
                 out.append(f"[a] {text}")
-    except Exception as e:  # noqa: BLE001 — best-effort digest, never abort the batch
+    except Exception as e:  # noqa: BLE001 - best-effort digest, never abort the batch
         out.append(f"ERR {e}")
     out.append(f"\n(turns: {n})")
     return "\n".join(out)

@@ -8,7 +8,7 @@ description: >-
   chats", or wants a scheduled/automatic recap of recent Claude Code work. Reads
   ~/.claude/projects/*/*.jsonl; writes only the NDJSON inbox + a dedup registry.
 ---
-# claude-session-miner — sessions → durable insights (NDJSON)
+# claude-session-miner - sessions → durable insights (NDJSON)
 
 Turns this machine's Claude Code session transcripts into a stream of durable, actionable
 **insights** (one JSON object per line), deduped so each transcript is mined once. Built to
@@ -23,7 +23,7 @@ run on a schedule and feed a downstream knowledge base or agent memory.
 1. **Enumerate** `~/.claude/projects/*/*.jsonl` (override with `MINER_TRANSCRIPTS_GLOB`),
    newest first; take the most recent `MINER_MAX_FILES` not already in the dedup registry
    `<inbox>/.processed_<host>.txt`.
-2. **Digest** each transcript with `digest.py` (0 API tokens — user/assistant turns only,
+2. **Digest** each transcript with `digest.py` (0 API tokens - user/assistant turns only,
    tool noise skipped). Read the digest, not the raw JSONL.
 3. **Extract** up to ~8 durable points per conversation: `idea | decision | pending | fact`.
    Skip greetings, filler, and play-by-play. Skip conversations with no durable signal.

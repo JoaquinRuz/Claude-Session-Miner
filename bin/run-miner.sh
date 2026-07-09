@@ -1,5 +1,5 @@
 #!/bin/bash
-# run-miner.sh — one autonomous mining pass.
+# run-miner.sh - one autonomous mining pass.
 # Mines this machine's Claude Code session transcripts and appends durable insights
 # (NDJSON) to a local inbox. Designed to be driven by cron/launchd/systemd on a schedule.
 #

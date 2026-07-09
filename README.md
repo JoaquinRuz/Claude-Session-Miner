@@ -1,7 +1,7 @@
 # 🪏 Claude Session Miner
 
-**Mine your own Claude Code session transcripts and distill them into durable insights —
-one NDJSON line at a time — so a knowledge base or agent memory can consume them.**
+**Mine your own Claude Code session transcripts and distill them into durable insights -
+one NDJSON line at a time - so a knowledge base or agent memory can consume them.**
 
 Claude Code already logs every session as JSONL under `~/.claude/projects/`. That history
 is gold, but it's buried in tool-call noise. Claude Session Miner reads those transcripts,
@@ -18,10 +18,10 @@ on in Claude Code.
         transcripts                user/assistant only        durable points        deduped, append-only
 ```
 
-## ⚡ Fastest start — paste this into your AI
+## ⚡ Fastest start - paste this into your AI
 
 Open Claude Code (or any coding agent with shell access) and paste the block below. It clones,
-runs, and (with your OK) schedules the miner for you — no manual steps.
+runs, and (with your OK) schedules the miner for you - no manual steps.
 
 ```text
 Set up "Claude Session Miner" on this machine for me, end to end:
@@ -31,7 +31,7 @@ Set up "Claude Session Miner" on this machine for me, end to end:
 2. Run one mining pass now: `bash bin/run-miner.sh`. Then show me the NDJSON it produced
    under ~/claude-session-insights/ and summarize what it captured.
 3. If that worked, offer to schedule it to run DAILY at 04:15 local time using this OS's
-   scheduler — on macOS, fill the absolute paths into
+   scheduler - on macOS, fill the absolute paths into
    launchd/com.example.claude-session-miner.plist, copy it to ~/Library/LaunchAgents/, load
    it with launchctl, and confirm it's registered; on Linux, add the cron line from the
    README. Ask me before enabling any schedule.
@@ -49,7 +49,7 @@ Requirements to check first: the `claude` CLI is on PATH and I have transcripts 
 - **Cheap by construction.** A deterministic `digest.py` (0 API tokens) strips tool noise
   first; the model only pays to *extract*, not to parse megabytes of JSONL.
 - **Deduped.** A per-host registry (`.processed_<host>.txt`) means each run only mines the
-  transcripts you haven't seen — ideal for a recurring job.
+  transcripts you haven't seen - ideal for a recurring job.
 - **Structured output.** Uniform NDJSON (`kind / text / topic / agent / source_file / host /
   ts`) that any downstream tool can import.
 - **Privacy guard.** The prompt instructs the miner to capture durable facts but never copy
@@ -70,7 +70,7 @@ Requirements to check first: the `claude` CLI is on PATH and I have transcripts 
 git clone https://github.com/JoaquinRuz/Claude-Session-Miner.git
 cd Claude-Session-Miner
 
-# (optional) configure paths/model — otherwise sane defaults are used
+# (optional) configure paths/model - otherwise sane defaults are used
 cp config.example.env config.env   # then edit
 
 # run one mining pass now
@@ -104,7 +104,7 @@ Every value is optional. Resolution order: **environment > `config.env` > defaul
 
 ### Which model?
 
-`claude-opus-4-8` is the default — it gives the best extraction quality. For a **cost-sensitive
+`claude-opus-4-8` is the default - it gives the best extraction quality. For a **cost-sensitive
 daily job**, `claude-sonnet-5` is a strong, cheaper alternative:
 
 ```bash
@@ -125,7 +125,7 @@ launchctl list | grep claude-session-miner   # verify it loaded
 ```
 
 It runs daily at **04:15** local time. On a laptop asleep at 04:15, launchd fires the job at
-the **next wake** instead — so it runs once when you next open the machine that day. launchd
+the **next wake** instead - so it runs once when you next open the machine that day. launchd
 does not wake the machine on its own; add a `pmset repeat wake` schedule if you need an
 exact-time run.
 
@@ -170,7 +170,7 @@ durable insights into a local NDJSON inbox. Run non-interactively.
    {"kind":"idea|decision|pending|fact","text":"<one specific sentence>","topic":"<2-4 words>",
     "agent":"<folder/project>","source_file":"<the .jsonl name>","host":"<host>","ts":"<ISO UTC>"}
 Rules: only READ transcripts and WRITE the NDJSON + registry; dedup by source_file; NEVER put
-secrets, tokens, or PII into an insight — capture the durable fact, not the sensitive specifics.
+secrets, tokens, or PII into an insight - capture the durable fact, not the sensitive specifics.
 Report how many insights you wrote, from how many conversations.
 ```
 
